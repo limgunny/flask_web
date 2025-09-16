@@ -1,0 +1,16 @@
+{% extends "layout.html" %} {% block content %}
+<h1>구구단</h1>
+<form action="/gugu" method="post">
+  <label for="number">몇 단을 보시겠어요? (1~9)</label>
+  <input type="number" id="number" name="number" min="1" max="9" required />
+  <button type="submit">확인</button>
+</form>
+
+{% if gugu_list %}
+<h2>{{ number }}단</h2>
+<ul>
+  {% for item in gugu_list %}
+  <li>{{ item }}</li>
+  {% endfor %}
+</ul>
+{% endif %} {% endblock %}
